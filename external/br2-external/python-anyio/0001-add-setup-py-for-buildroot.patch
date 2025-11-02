@@ -1,0 +1,41 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Buildroot <buildroot@buildroot.org>
+Date: Fri, 1 Nov 2024 22:00:00 +0000
+Subject: [PATCH] Add minimal setup.py for buildroot compatibility
+
+anyio 4.0.0 uses setuptools_scm for version detection, but buildroot
+tarballs don't have .git directory. This patch adds a minimal setup.py
+with hardcoded version.
+
+Signed-off-by: Buildroot <buildroot@buildroot.org>
+---
+ setup.py | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+ create mode 100644 setup.py
+
+diff --git a/setup.py b/setup.py
+new file mode 100644
+index 0000000..c9d7e4a
+--- /dev/null
++++ b/setup.py
+@@ -0,0 +1,18 @@
++#!/usr/bin/env python
++# -*- coding: utf-8 -*-
++"""Minimal setup.py for buildroot compatibility"""
++
++from setuptools import setup, find_packages
++
++setup(
++    name='anyio',
++    version='4.0.0',
++    description='High level compatibility layer for multiple asynchronous event loop implementations',
++    author='Alex Grönholm',
++    author_email='alex.gronholm@nextday.fi',
++    license='MIT',
++    packages=find_packages(where='src'),
++    package_dir={'': 'src'},
++    install_requires=['idna>=2.8', 'sniffio>=1.1'],
++    python_requires='>=3.8',
++)
+--
+2.34.1

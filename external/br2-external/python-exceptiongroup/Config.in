@@ -1,0 +1,7 @@
+config BR2_PACKAGE_PYTHON_EXCEPTIONGROUP
+	bool "python-exceptiongroup"
+	depends on BR2_PACKAGE_PYTHON3
+	help
+	  Backport of PEP 654 (exception groups)
+
+	  https://github.com/agronholm/exceptiongroup

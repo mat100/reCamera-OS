@@ -1,0 +1,9 @@
+config BR2_PACKAGE_PYTHON_HTTPCORE
+	bool "python-httpcore"
+	depends on BR2_PACKAGE_PYTHON3
+	select BR2_PACKAGE_PYTHON_H11
+	select BR2_PACKAGE_PYTHON_ANYIO
+	help
+	  A minimal low-level HTTP client
+
+	  https://github.com/encode/httpcore

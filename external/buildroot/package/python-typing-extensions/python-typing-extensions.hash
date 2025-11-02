@@ -1,0 +1,4 @@
+# sha256 from https://pypi.org/pypi/typing-extensions/json
+sha256	df8e4339e9cb77357558cbdbceca33c303714cf861d1eef15e1070055ae8b7ef  typing_extensions-4.8.0.tar.gz
+# Locally calculated
+sha256	0ea5d3a64e958413be7d4c8df82ca1da91f76a4bb664fb76d8c61b851b2f25ef  LICENSE

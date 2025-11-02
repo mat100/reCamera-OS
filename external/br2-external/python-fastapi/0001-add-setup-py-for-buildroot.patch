@@ -1,0 +1,62 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Buildroot <buildroot@buildroot.org>
+Date: Fri, 1 Nov 2024 21:00:00 +0000
+Subject: [PATCH] Add minimal setup.py for buildroot compatibility
+
+fastapi 0.104.1 uses hatchling build backend, but buildroot 2021.05
+only supports setuptools/distutils. This patch adds a minimal setup.py
+that provides the same functionality.
+
+Signed-off-by: Buildroot <buildroot@buildroot.org>
+---
+ setup.py | 39 +++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 setup.py
+
+diff --git a/setup.py b/setup.py
+new file mode 100644
+index 0000000..f8a9c1d
+--- /dev/null
++++ b/setup.py
+@@ -0,0 +1,39 @@
++#!/usr/bin/env python
++# -*- coding: utf-8 -*-
++"""Minimal setup.py for buildroot compatibility"""
++
++from setuptools import setup, find_packages
++import os
++import re
++
++# Read version from fastapi/__init__.py
++here = os.path.abspath(os.path.dirname(__file__))
++with open(os.path.join(here, 'fastapi', '__init__.py'), 'r') as f:
++    content = f.read()
++    version_match = re.search(r"__version__\s*=\s*['\"]([^'\"]*)['\"]", content)
++    version = version_match.group(1) if version_match else '0.104.1'
++
++setup(
++    name='fastapi',
++    version=version,
++    description='FastAPI framework, high performance, easy to learn, fast to code, ready for production',
++    author='Sebastian Ramirez',
++    author_email='tiangolo@gmail.com',
++    license='MIT',
++    packages=find_packages(include=['fastapi', 'fastapi.*']),
++    install_requires=[
++        'starlette>=0.27.0,<0.28.0',
++        'pydantic>=1.7.4,!=1.8,!=1.8.1,<2.0.0',
++        'typing-extensions>=4.5.0',
++    ],
++    python_requires='>=3.7',
++    extras_require={
++        'all': [
++            'httpx>=0.23.0',
++            'jinja2>=2.11.2',
++            'python-multipart>=0.0.5',
++        ],
++    },
++    include_package_data=True,
++    zip_safe=False,
++)
+--
+2.34.1

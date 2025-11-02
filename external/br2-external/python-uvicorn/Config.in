@@ -1,0 +1,9 @@
+config BR2_PACKAGE_PYTHON_UVICORN
+	bool "python-uvicorn"
+	depends on BR2_PACKAGE_PYTHON3
+	select BR2_PACKAGE_PYTHON_CLICK
+	select BR2_PACKAGE_PYTHON_H11
+	help
+	  The lightning-fast ASGI server
+
+	  https://github.com/encode/uvicorn

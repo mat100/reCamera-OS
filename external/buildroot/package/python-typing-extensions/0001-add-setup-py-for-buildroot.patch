@@ -1,0 +1,39 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Buildroot <buildroot@buildroot.org>
+Date: Sat, 2 Nov 2024 08:00:00 +0000
+Subject: [PATCH] Add minimal setup.py for buildroot compatibility
+
+typing-extensions 4.8.0 uses flit_core build backend, but buildroot 2021.05
+only supports setuptools/distutils. This patch adds a minimal setup.py
+that provides the same functionality.
+
+Signed-off-by: Buildroot <buildroot@buildroot.org>
+---
+ setup.py | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+ create mode 100644 setup.py
+
+diff --git a/setup.py b/setup.py
+new file mode 100644
+index 0000000..a1b2c3d
+--- /dev/null
++++ b/setup.py
+@@ -0,0 +1,16 @@
++#!/usr/bin/env python
++# -*- coding: utf-8 -*-
++"""Minimal setup.py for buildroot compatibility"""
++
++from setuptools import setup
++
++setup(
++    name='typing-extensions',
++    version='4.8.0',
++    description='Backported and Experimental Type Hints for Python 3.8+',
++    author='Guido van Rossum, Jukka Lehtosalo, Łukasz Langa, Michael Lee',
++    author_email='levkivskyi@gmail.com',
++    license='PSF',
++    py_modules=['typing_extensions'],
++    package_dir={'': 'src'},
++)
+--
+2.34.1

@@ -1,0 +1,7 @@
+config BR2_PACKAGE_PYTHON_MULTIPART
+	bool "python-multipart"
+	depends on BR2_PACKAGE_PYTHON3
+	help
+	  A streaming multipart parser for Python
+
+	  https://github.com/andrew-d/python-multipart

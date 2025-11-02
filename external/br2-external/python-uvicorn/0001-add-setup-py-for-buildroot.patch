@@ -1,0 +1,59 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Buildroot <buildroot@buildroot.org>
+Date: Fri, 1 Nov 2024 21:00:00 +0000
+Subject: [PATCH] Add minimal setup.py for buildroot compatibility
+
+uvicorn 0.24.0 uses hatchling build backend, but buildroot 2021.05
+only supports setuptools/distutils. This patch adds a minimal setup.py
+that provides the same functionality.
+
+Signed-off-by: Buildroot <buildroot@buildroot.org>
+---
+ setup.py | 36 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+ create mode 100644 setup.py
+
+diff --git a/setup.py b/setup.py
+new file mode 100644
+index 0000000..a7b2d3f
+--- /dev/null
++++ b/setup.py
+@@ -0,0 +1,36 @@
++#!/usr/bin/env python
++# -*- coding: utf-8 -*-
++"""Minimal setup.py for buildroot compatibility"""
++
++from setuptools import setup, find_packages
++import os
++import re
++
++# Read version from uvicorn/__init__.py
++here = os.path.abspath(os.path.dirname(__file__))
++with open(os.path.join(here, 'uvicorn', '__init__.py'), 'r') as f:
++    content = f.read()
++    version_match = re.search(r"__version__\s*=\s*['\"]([^'\"]*)['\"]", content)
++    version = version_match.group(1) if version_match else '0.24.0'
++
++setup(
++    name='uvicorn',
++    version=version,
++    description='The lightning-fast ASGI server',
++    author='Tom Christie',
++    author_email='tom@tomchristie.com',
++    license='BSD',
++    packages=find_packages(include=['uvicorn', 'uvicorn.*']),
++    install_requires=[
++        'click>=7.0',
++        'h11>=0.8',
++    ],
++    python_requires='>=3.8',
++    entry_points={
++        'console_scripts': [
++            'uvicorn=uvicorn.main:main',
++        ],
++    },
++    include_package_data=True,
++    zip_safe=False,
++)
+--
+2.34.1

@@ -1,0 +1,56 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Buildroot <buildroot@buildroot.org>
+Date: Fri, 1 Nov 2024 21:00:00 +0000
+Subject: [PATCH] Add minimal setup.py for buildroot compatibility
+
+starlette 0.27.0 uses hatchling build backend, but buildroot 2021.05
+only supports setuptools/distutils. This patch adds a minimal setup.py
+that provides the same functionality.
+
+Signed-off-by: Buildroot <buildroot@buildroot.org>
+---
+ setup.py | 33 +++++++++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+ create mode 100644 setup.py
+
+diff --git a/setup.py b/setup.py
+new file mode 100644
+index 0000000..b9c4e2f
+--- /dev/null
++++ b/setup.py
+@@ -0,0 +1,33 @@
++#!/usr/bin/env python
++# -*- coding: utf-8 -*-
++"""Minimal setup.py for buildroot compatibility"""
++
++from setuptools import setup, find_packages
++import os
++import re
++
++# Read version from starlette/__init__.py
++here = os.path.abspath(os.path.dirname(__file__))
++with open(os.path.join(here, 'starlette', '__init__.py'), 'r') as f:
++    content = f.read()
++    version_match = re.search(r"__version__\s*=\s*['\"]([^'\"]*)['\"]", content)
++    version = version_match.group(1) if version_match else '0.27.0'
++
++setup(
++    name='starlette',
++    version=version,
++    description='The little ASGI library that shines',
++    author='Tom Christie',
++    author_email='tom@tomchristie.com',
++    license='BSD',
++    packages=find_packages(include=['starlette', 'starlette.*']),
++    install_requires=[
++        'anyio>=3.4.0,<5',
++    ],
++    python_requires='>=3.7',
++    extras_require={
++        'full': ['itsdangerous', 'jinja2', 'python-multipart', 'pyyaml'],
++    },
++    include_package_data=True,
++    zip_safe=False,
++)
+--
+2.34.1

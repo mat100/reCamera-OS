@@ -72,7 +72,8 @@ BR2_KERNEL_MIRROR="https://cdn.kernel.org/pub"
 BR2_GNU_MIRROR="http://ftpmirror.gnu.org"
 BR2_LUAROCKS_MIRROR="http://rocks.moonscript.org"
 BR2_CPAN_MIRROR="http://cpan.metacpan.org"
-BR2_JLEVEL=0
+# Limit parallel jobs to prevent OOM during V8/Node.js compilation (was: BR2_JLEVEL=0)
+BR2_JLEVEL=2
 # BR2_CCACHE is not set
 # BR2_ENABLE_DEBUG is not set
 BR2_STRIP_strip=y
@@ -357,6 +358,10 @@ BR2_PACKAGE_PYTHON3_UNICODEDATA=y
 BR2_PACKAGE_PYTHON_PIP=y
 BR2_PACKAGE_PYTHON_PASSLIB=y
 BR2_PACKAGE_PYTHON_BCRYPT=y
+BR2_PACKAGE_PYTHON_EXCEPTIONGROUP=y
+BR2_PACKAGE_PYTHON_NUMPY=y
+BR2_PACKAGE_PYTHON3_PSUTIL=y
+BR2_PACKAGE_MACHINE_VISION_FLOW=y
 
 #
 # libcgroup needs a glibc toolchain w/ C++

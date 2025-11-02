@@ -1,0 +1,45 @@
+config BR2_PACKAGE_MACHINE_VISION_FLOW
+	bool "machine-vision-flow"
+	select BR2_PACKAGE_PYTHON3
+	# Web framework stack
+	select BR2_PACKAGE_PYTHON_FASTAPI
+	select BR2_PACKAGE_PYTHON_UVICORN
+	select BR2_PACKAGE_PYTHON_MULTIPART
+	# Configuration & validation
+	select BR2_PACKAGE_PYTHON_PYDANTIC
+	select BR2_PACKAGE_PYTHON_DOTENV
+	# Computer vision - OpenCV core modules
+	select BR2_PACKAGE_OPENCV4
+	select BR2_PACKAGE_OPENCV4_LIB_IMGPROC
+	select BR2_PACKAGE_OPENCV4_LIB_IMGCODECS
+	select BR2_PACKAGE_OPENCV4_LIB_VIDEOIO
+	select BR2_PACKAGE_OPENCV4_LIB_OBJDETECT
+	select BR2_PACKAGE_OPENCV4_LIB_CALIB3D
+	select BR2_PACKAGE_OPENCV4_LIB_FEATURES2D
+	select BR2_PACKAGE_OPENCV4_LIB_PYTHON
+	# OpenCV contrib - ArUco markers
+	select BR2_PACKAGE_OPENCV4_CONTRIB
+	select BR2_PACKAGE_OPENCV4_CONTRIB_LIB_ARUCO
+	# Python numerical computing
+	select BR2_PACKAGE_PYTHON_NUMPY
+	# Configuration files
+	select BR2_PACKAGE_PYTHON_PYYAML
+	# System monitoring
+	select BR2_PACKAGE_PYTHON3_PSUTIL
+	help
+	  Meta-package for Machine Vision Flow application dependencies.
+	  Includes FastAPI web framework, OpenCV with Python bindings,
+	  NumPy for numerical computing, and system utilities (psutil).
+
+	  Uses Pydantic 1.10.x with built-in BaseSettings for configuration
+	  management (avoiding Rust dependencies for RISC-V compatibility).
+
+	  OpenCV is built with comprehensive computer vision modules:
+	  - Core image processing (imgproc, imgcodecs, videoio)
+	  - Object detection and camera calibration (objdetect, calib3d)
+	  - Feature detection (features2d)
+	  - ArUco marker detection (contrib/aruco)
+	  - Python bindings (cv2)
+
+	  This package aggregates all Python dependencies required for
+	  the Machine Vision Flow production environment.

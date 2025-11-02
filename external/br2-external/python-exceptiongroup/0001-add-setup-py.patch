@@ -1,0 +1,31 @@
+Add setup.py for buildroot compatibility
+
+exceptiongroup uses flit_scm which is not supported by buildroot 2021.05.
+This patch adds a minimal setup.py to allow installation via setuptools.
+
+--- /dev/null
++++ b/setup.py
+@@ -0,0 +1,23 @@
++from setuptools import setup, find_packages
++
++with open("README.rst", "r", encoding="utf-8") as f:
++    long_description = f.read()
++
++setup(
++    name="exceptiongroup",
++    version="1.2.0",
++    description="Backport of PEP 654 (exception groups)",
++    long_description=long_description,
++    long_description_content_type="text/x-rst",
++    author="Alex Grönholm",
++    author_email="alex.gronholm@nextday.fi",
++    url="https://github.com/agronholm/exceptiongroup",
++    packages=find_packages(where="src"),
++    package_dir={"": "src"},
++    python_requires=">=3.7",
++    license="MIT",
++    classifiers=[
++        "License :: OSI Approved :: MIT License",
++        "Programming Language :: Python :: 3",
++    ],
++)

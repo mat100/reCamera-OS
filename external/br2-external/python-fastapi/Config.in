@@ -1,0 +1,11 @@
+config BR2_PACKAGE_PYTHON_FASTAPI
+	bool "python-fastapi"
+	depends on BR2_PACKAGE_PYTHON3
+	select BR2_PACKAGE_PYTHON_STARLETTE
+	select BR2_PACKAGE_PYTHON_PYDANTIC
+	select BR2_PACKAGE_PYTHON_TYPING_EXTENSIONS
+	help
+	  FastAPI framework, high performance, easy to learn, fast to code,
+	  ready for production
+
+	  https://github.com/tiangolo/fastapi

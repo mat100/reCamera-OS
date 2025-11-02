@@ -1,0 +1,9 @@
+config BR2_PACKAGE_PYTHON_STARLETTE
+	bool "python-starlette"
+	depends on BR2_PACKAGE_PYTHON3
+	select BR2_PACKAGE_PYTHON_ANYIO
+	select BR2_PACKAGE_PYTHON_TYPING_EXTENSIONS
+	help
+	  The little ASGI framework that shines
+
+	  https://github.com/encode/starlette

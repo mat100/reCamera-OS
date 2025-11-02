@@ -1,0 +1,11 @@
+config BR2_PACKAGE_PYTHON_ANYIO
+	bool "python-anyio"
+	depends on BR2_PACKAGE_PYTHON3
+	select BR2_PACKAGE_PYTHON_EXCEPTIONGROUP
+	select BR2_PACKAGE_PYTHON_SNIFFIO
+	select BR2_PACKAGE_PYTHON_TYPING_EXTENSIONS
+	help
+	  High level compatibility layer for multiple asynchronous event
+	  loop implementations
+
+	  https://github.com/agronholm/anyio
